@@ -1,0 +1,4 @@
+package org.prudhviraj.loans_svc.service;
+
+public class ILoanService {
+}

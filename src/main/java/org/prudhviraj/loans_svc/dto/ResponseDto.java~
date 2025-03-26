@@ -1,0 +1,4 @@
+package org.prudhviraj.loans_svc.dto;
+
+public class ResponseDto {
+}

@@ -1,0 +1,4 @@
+package org.prudhviraj.loans_svc.mapper;
+
+public class LoansMapper {
+}
