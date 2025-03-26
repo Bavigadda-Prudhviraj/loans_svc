@@ -31,7 +31,7 @@ The **Loans Microservice** is a Spring Boot-based service that manages loan-rela
 
 ### Clone the Repository
 ```sh
-git clone https://github.com/yourusername/loans-svc.git
+git clone [https://github.com/Bavigadda-Prudhviraj/loans_svc.git]
 cd loans-svc
 ```
 
@@ -39,7 +39,7 @@ cd loans-svc
 Update `application.properties` or `application.yml` with your MySQL credentials:
 ```properties
 spring.datasource.url=jdbc:mysql://localhost:3306/loans_db
-spring.datasource.username=root
+spring.datasource.username=yourusername
 spring.datasource.password=yourpassword
 ```
 
@@ -53,20 +53,23 @@ mvn spring-boot:run
 #### Using Docker
 ```sh
 docker build -t loans-svc .
-docker run -p 8080:8080 loans-svc
+docker run -p 8090:8090 loans-svc
 ```
 
 ## API Endpoints
-| Method | Endpoint                | Description               |
-|--------|-------------------------|---------------------------|
-| POST   | `/api/loans`            | Create a new loan        |
-| GET    | `/api/loans/{id}`       | Get loan details by ID   |
-| GET    | `/api/loans/mobile/{mobileNumber}` | Get loan by mobile number |
+Base URL: `http://localhost:8090/api/v1/loans`
+
+| Method | Endpoint        | Description         |
+|--------|----------------|---------------------|
+| POST   | `/create`      | Create a new loan  |
+| GET    | `/fetch`       | Fetch loan details |
+| PUT    | `/update`      | Update loan info   |
+| DELETE | `/delete`      | Delete a loan      |
 
 ### OpenAPI Documentation
 Once the application is running, visit:
 ```
-http://localhost:8080/swagger-ui/index.html
+http://localhost:8090/swagger-ui/index.html
 ```
 
 ## Exception Handling
