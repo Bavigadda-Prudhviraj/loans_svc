@@ -1,12 +1,15 @@
-
 server:
   port: 8090
-
-
 
 spring:
   application:
     name: loans_svc
+
+  config:
+    import: "configserver:http://localhost:8071/"
+
+  profiles:
+    active: "stage"
 
   datasource:
     url: jdbc:mysql://localhost:3306/loans
@@ -22,16 +25,7 @@ spring:
         dialect: org.hibernate.dialect.MySQLDialect  # Updated as MySQL8Dialect is deprecated
         format_sql: true
     show-sql: true
-  config:
-    import:
-      - "application_dev.yml"
-      - "application_qa.yml"
-      - "application_stage.yml"
-      - "application_prod.yml"
 
-  profiles:
-    active:
-      - "dev"
   flyway:
     enabled: true
     baseline-on-migrate: true
@@ -43,13 +37,15 @@ spring:
   banner:
     location: classpath:banner.txt
 
-build:
-  version: "5.0"  # Default version identifier
+logging:
+  level:
+    root: INFO  # Global logging level (DEBUG, INFO, WARN, ERROR)
 
-accounts:
-  message: "Welcome to Save Money Bank - Default environment APIs for Loans Microservice"
-  contactDetails:
-    name: "Bavigadda Prudhviraj"
-    email: "prudhviraj.default@example.com"  # Default email
-  onCallSupport:
-    - +91 9998887777  # Default support number for general use
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
+  endpoint:
+    health:
+      show-details: always
