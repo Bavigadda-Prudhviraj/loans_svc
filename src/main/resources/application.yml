@@ -9,7 +9,8 @@ spring:
     name: loans_svc
 
   datasource:
-    url: jdbc:mysql://localhost:3306/loans
+    #url: jdbc:mysql://localhost:3306/loans for local
+    url: jdbc:mysql://host.docker.internal:3306/loans
     username: root
     password: Prudhviraj@852
 
