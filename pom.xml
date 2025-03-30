@@ -142,7 +142,7 @@
                 <version>3.4.5</version>
                 <configuration>
                     <to>
-                        <image>prudhvirajd852/${project.artifactId}:v1 </image>
+                        <image>prudhvirajd852/${project.artifactId}:v2 </image>
                     </to>
                 </configuration>
             </plugin>

@@ -9,10 +9,9 @@ import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.Pattern;
-import lombok.AllArgsConstructor;
 import org.prudhviraj.loans_svc.constants.LoansConstants;
 import org.prudhviraj.loans_svc.dto.ErrorResponseDto;
-import org.prudhviraj.loans_svc.dto.LoansContactInfoDto;
+import org.prudhviraj.loans_svc.dto.*;
 import org.prudhviraj.loans_svc.dto.LoansDto;
 import org.prudhviraj.loans_svc.dto.ResponseDto;
 import org.prudhviraj.loans_svc.service.ILoansService;
@@ -35,7 +34,6 @@ import org.springframework.web.bind.annotation.*;
 )
 @RestController
 @RequestMapping(path = "/api/v1/loans", produces = {MediaType.APPLICATION_JSON_VALUE})
-
 @Validated
 public class LoansController {
 
@@ -45,7 +43,7 @@ public class LoansController {
         this.iLoansService = iLoansService;
     }
 
-    @Value("${build.version}")
+    @Value("${build.version:unknown}")
     private String buildVersion;
 
     @Autowired
