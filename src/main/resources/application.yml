@@ -18,18 +18,12 @@ spring:
     password: "guest"
 
   datasource:
-    url: jdbc:mysql://localhost:3306/loans
-    #url: jdbc:mysql://host.docker.internal:3306/loans
+    url: jdbc:mysql://localhost:3309/loans
+    #url: jdbc:mysql://host.docker.internal:3309/loans
     username: root
-    password: Prudhviraj@852
+    password: root
 
   jpa:
-    hibernate:
-      ddl-auto: none  # Disable Hibernate DDL auto-update when using Flyway
-    properties:
-      hibernate:
-        dialect: org.hibernate.dialect.MySQLDialect  # Updated as MySQL8Dialect is deprecated
-        format_sql: true
     show-sql: true
 
   flyway:

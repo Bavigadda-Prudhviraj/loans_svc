@@ -1,0 +1,57 @@
+server:
+  port: 8090
+
+spring:
+  application:
+    name: loans_svc
+
+  config:
+    import: "optional:configserver:http://localhost:8071/"
+
+  profiles:
+    active: "dev"
+
+  rabbitmq:
+    host: "localhost"
+    port: 5672
+    username: "guest"
+    password: "guest"
+
+  datasource:
+    url: jdbc:mysql://localhost:3309/loans
+    #url: jdbc:mysql://host.docker.internal:3309/loans
+    username: root
+    password: root
+
+  jpa:
+    hibernate:
+      ddl-auto: none  # Disable Hibernate DDL auto-update when using Flyway
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQLDialect  # Updated as MySQL8Dialect is deprecated
+        format_sql: true
+    show-sql: true
+
+  flyway:
+    enabled: true
+    baseline-on-migrate: true
+    locations: classpath:db/migration
+
+  main:
+    banner-mode: log
+
+  banner:
+    location: classpath:banner.txt
+
+logging:
+  level:
+    root: INFO  # Global logging level (DEBUG, INFO, WARN, ERROR)
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
+  endpoint:
+    health:
+      show-details: always
