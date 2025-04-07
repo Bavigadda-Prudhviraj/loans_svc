@@ -15,6 +15,8 @@ import org.prudhviraj.loans_svc.dto.*;
 import org.prudhviraj.loans_svc.dto.LoansDto;
 import org.prudhviraj.loans_svc.dto.ResponseDto;
 import org.prudhviraj.loans_svc.service.ILoansService;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.env.Environment;
@@ -42,6 +44,8 @@ public class LoansController {
     public LoansController(ILoansService iLoansService) {
         this.iLoansService = iLoansService;
     }
+
+    private static final Logger logger = LoggerFactory.getLogger(LoansController.class);
 
     @Value("${build.version:unknown}")
     private String buildVersion;
@@ -99,9 +103,11 @@ public class LoansController {
     }
     )
     @GetMapping("/fetch")
-    public ResponseEntity<LoansDto> fetchLoanDetails(@RequestParam
+    public ResponseEntity<LoansDto> fetchLoanDetails(@RequestHeader("saveMoneyBank-correlation-id") String correlationId,
+                                                     @RequestParam
                                                      @Pattern(regexp = "^[6-9]\\d{9}$",message = "Mobile number must be 10 digits")
                                                      String mobileNumber) {
+        logger.debug("saveMoneyBank-correlation-id found: {} ", correlationId);
         LoansDto loansDto = iLoansService.fetchLoan(mobileNumber);
         return ResponseEntity.status(HttpStatus.OK).body(loansDto);
     }

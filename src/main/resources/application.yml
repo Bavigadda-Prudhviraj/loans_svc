@@ -43,14 +43,12 @@ spring:
   banner:
     location: classpath:banner.txt
 
-  discovery:
-    client:
-      simple:
-        lower-case-service-id: true
 
 logging:
   level:
-    root: INFO  # Global logging level (DEBUG, INFO, WARN, ERROR)
+    org:
+      prudhviraj:
+        loans_svc: DEBUG  # Global logging level (DEBUG, INFO, WARN, ERROR)
 
 management:
   endpoints:
@@ -60,6 +58,8 @@ management:
   endpoint:
     health:
       show-details: always
+      probes:
+        enabled: true
     shutdown:
       access: unrestricted
   health:
@@ -74,9 +74,11 @@ management:
 
 eureka:
   instance:
-    instance-id: ${HOSTNAME}:${spring.application.name}:${server.port}  # Unique instance ID
+    instance-id: ${spring.application.name}:${server.port}  # Unique instance ID
     preferIpAddress: true
-    appname: loans
+    hostname: loans
+    #appname: loans
+
   client:
     fetchRegistry: true
     registerWithEureka: true
