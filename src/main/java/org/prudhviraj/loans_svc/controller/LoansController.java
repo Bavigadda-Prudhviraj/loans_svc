@@ -107,8 +107,10 @@ public class LoansController {
                                                      @RequestParam
                                                      @Pattern(regexp = "^[6-9]\\d{9}$",message = "Mobile number must be 10 digits")
                                                      String mobileNumber) {
+        logger.debug("fetchLoanDetails called from loans_svc");
         logger.debug("saveMoneyBank-correlation-id found: {} ", correlationId);
         LoansDto loansDto = iLoansService.fetchLoan(mobileNumber);
+        logger.debug("fetchLoanDetails completed from loans_svc");
         return ResponseEntity.status(HttpStatus.OK).body(loansDto);
     }
 
