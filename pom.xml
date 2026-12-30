@@ -164,7 +164,7 @@
                 <version>3.5.4</version>
                 <configuration>
                     <to>
-                        <image>prudhviraj852/${project.artifactId}:v10</image>
+                        <image>prudhviraj852/${project.artifactId}:v11</image>
                     </to>
                 </configuration>
             </plugin>
